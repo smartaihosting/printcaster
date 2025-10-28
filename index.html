@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printcaster.lk Replica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Reset and Global Styles */
+        :root {
+            --primary-blue: #23507B;
+            --dark-blue: #1A3750;
+            --light-grey: #f4f7fa;
+            --bg-light-green: #e6f7e6;
+            --text-dark: #333;
+            --text-light: #fff;
+            --star-yellow: #FFC700;
+            --green-supplier: #118c4e;
+            --green-vacancy: #56ae77;
+            --card-border: #ddd;
+            --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --footer-bg: #222;
+            --footer-text: #ccc;
+            --footer-heading: #fff;
+            --header-height: 75px; /* Define a reliable header height */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-grey);
+            color: var(--text-dark);
+            /* FIX: Apply necessary top padding to the body to clear the fixed header */
+            padding-top: var(--header-height);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        /* ----------------------------------------------------- */
+        /* --- 1. Header Navigation (STICKY IMPLEMENTATION) --- */
+        /* ----------------------------------------------------- */
+        .header-nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: var(--text-light);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            
+            /* STICKY/FIXED PROPERTIES */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            height: var(--header-height);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            margin-right: 20px;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        .nav-links a i {
+            font-size: 0.6rem;
+            margin-left: 5px;
+            color: #666;
+        }
+
+        .search-bar {
+            display: flex;
+            flex-grow: 1;
+            max-width: 400px;
+            margin: 0 30px;
+            border: 1px solid var(--card-border);
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #fff;
+            min-width: 200px;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 10px 15px;
+            border-radius: 0;
+            flex-shrink: 0;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        /* Specific action styling */
+        .user-actions .advertise {
+            color: var(--primary-blue);
+        }
+
+        .user-actions a {
+            margin-left: 25px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .user-actions i {
+            margin-right: 5px;
+        }
+
+        /* ----------------------------------------------------- */
+        /* --- 2. Featured Printers (Hero) Section --- */
+        /* Removed extra top padding on hero to rely solely on body padding */
+        .hero-section {
+            display: flex;
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            padding: 40px; /* Original padding */
+            gap: 20px;
+        }
+
+        .hero-content {
+            flex-basis: 40%;
+            flex-shrink: 0;
+            padding-right: 20px;
+            max-width: 40%;
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .learn-more-btn {
+            background-color: var(--text-light);
+            color: var(--primary-blue);
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+        }
+
+        .featured-printers {
+            flex-basis: 60%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        .printer-card {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .logo-circle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-right: 15px;
+            border: 1px solid var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .card-header .details {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .card-header .name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .card-header .subtitle,
+        .card-header .company-name {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .rating {
+            margin-bottom: 10px;
+        }
+
+        .rating .filled {
+            color: var(--star-yellow);
+            font-size: 0.8rem;
+        }
+
+        .rating .score {
+            font-size: 0.9rem;
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .printer-card .description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .contact-info p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #666;
+        }
+
+        .contact-info p strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .view-profile-btn {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- 3. Featured Listings Section --- */
+        .listings-section {
+            padding: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .filter-pills span {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .filter-pills .pill-active {
+            background-color: var(--green-supplier);
+            color: var(--text-light);
+        }
+
+        .filter-pills .pill {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            border: 1px solid var(--card-border);
+        }
+
+        .filter-pills i.fa-circle {
+            font-size: 0.6rem;
+            margin-right: 5px;
+        }
+
+        .filter-pills .green-dot {
+            color: var(--text-light);
+        }
+
+        .filter-pills .light-green-dot {
+            color: var(--green-vacancy);
+        }
+
+        .listing-cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .listing-card {
+            background-color: var(--text-light);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width: calc(25% - 15px);
+        }
+
+        .listing-card.vacancy {
+            background-color: var(--bg-light-green);
+        }
+
+        .listing-card.featured {
+            border-color: var(--green-supplier);
+            box-shadow: 0 0 0 1px var(--green-supplier);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--green-supplier);
+            color: var(--text-light);
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-top-right-radius: 8px;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .logo-circle-sm {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-right: 10px;
+            border: 1px solid var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .card-top .details {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .card-top .name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .card-top .subtitle,
+        .card-top .company-name {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .listing-card .rating {
+            margin-bottom: 8px;
+        }
+
+        .listing-card .description {
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .contact-info-sm {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .contact-info-sm p {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #666;
+        }
+
+        .contact-info-sm p strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .card-actions-stacked {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .action-btn-outline {
+            flex: 1;
+            background-color: var(--text-light);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
+        .action-btn-outline:hover {
+            background-color: #e6f0fa;
+        }
+
+        .action-btn-outline.full-width,
+        .action-btn-apply.full-width {
+            flex: none;
+            width: 100%;
+        }
+
+        .action-btn-apply {
+            background-color: var(--green-supplier);
+            color: var(--text-light);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
+        .action-btn-apply:hover {
+            background-color: #0d6e3c;
+        }
+
+        .view-all-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .view-all-btn {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        .view-all-btn-vacancies {
+            background-color: var(--text-light);
+            color: var(--green-supplier);
+            border: 1px solid var(--green-supplier);
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        /* --- Footer Styles --- */
+        .footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            color: var(--footer-heading);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-section p,
+        .footer-section a,
+        .footer-section ul li {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--footer-text);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            color: var(--footer-text);
+            font-size: 1.3rem;
+        }
+
+        .footer-social a:hover {
+            color: var(--text-light);
+        }
+
+        .subscribe-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .subscribe-form input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .subscribe-form button {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-nav">
+        <div class="logo">Printcaster.lk</div>
+        <div class="nav-links">
+            <a href="#">Suppliers</a>
+            <a href="#">District <i class="fas fa-chevron-down"></i></a>
+            <a href="#">Maharaç <i class="fas fa-chevron-down"></i></a>
+            <a href="#">Digital Print <i class="fas fa-chevron-down"></i></a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search by Name or Industry">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="user-actions">
+            <a href="#" class="advertise"><i class="fas fa-bullhorn"></i> Advertise</a> 
+            <a href="#"><i class="fas fa-user-circle"></i> Log In</a>
+            <a href="#"><i class="fas fa-plus-square"></i> Add Listing</a> 
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2>Your Hub for Printing Excellence in Sri Lanka</h2>
+            <p>Connect with printers, discover suppliers, and find career opportunities.</p>
+            <button class="learn-more-btn">Learn More</button>
+        </div>
+        <div class="featured-printers">
+            <div class="printer-card">
+                <div class="card-header">
+                    <span class="logo-circle">LIGA</span>
+                    <div class="details">
+                        <span class="name">Ligo Month</span>
+                        <span class="subtitle">Software | Colombo</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny jaibons & easylla</p>
+                <div class="contact-info">
+                    <p><strong>Danny Sewiveas</strong></p>
+                    <p>Belgium | India</p>
+                    <p><strong>Penglaram Tax Remilos</strong></p>
+                    <p>O.S. - S Lovelles</p>
+                </div>
+                <button class="view-profile-btn">View Profile</button>
+            </div>
+            <div class="printer-card">
+                 <div class="card-header">
+                    <span class="logo-circle">LIGA</span>
+                    <div class="details">
+                        <span class="name">Ligo Tndnote</span>
+                        <span class="subtitle">Software | Colombo</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny jaibons & easylla</p>
+                <div class="contact-info">
+                    <p><strong>Danny Serbious</strong></p>
+                    <p>Alcpson | dilsnt</p>
+                    <p><strong>Penglaram Tax Remilos</strong></p>
+                    <p>O.S. - S Lovelles</p>
+                </div>
+                <button class="view-profile-btn">View Profile</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="listings-section">
+        <div class="section-header">
+            <h3>Featured Listings</h3>
+            <div class="filter-pills">
+                <span class="pill-active"><i class="fas fa-circle green-dot"></i> Suppliers</span>
+                <span class="pill"><i class="fas fa-circle light-green-dot"></i> Vacancies</span>
+            </div>
+        </div>
+        <div class="listing-cards-container">
+            <div class="listing-card">
+                <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Ligo Month</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny bellow & uniypta</p>
+                <div class="contact-info-sm">
+                    <p><strong>Deosp Sewiveas</strong></p>
+                    <p>Alcpson | blsnt</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-outline">Visit Website</button>
+                    <button class="action-btn-outline">View Profile</button>
+                </div>
+            </div>
+
+            <div class="listing-card">
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Modi Mauncy</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny jaibons & cizy be</p>
+                <div class="contact-info-sm">
+                    <p><strong>Enop-iation Type</strong></p>
+                    <p>Alcpson | blsnt</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-outline full-width">Visit Website</button>
+                </div>
+            </div>
+
+            <div class="listing-card vacancy">
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Suppller Suppile</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny bellow & lanysta</p>
+                <div class="contact-info-sm">
+                    <p><strong>Errodeyeyern Tax Remilos</strong></p>
+                    <p>O.S. S Lovelles</p>
+                </div>
+                <div class="card-actions-stacked">
+                    <button class="action-btn-outline">Second Focus</button>
+                    <button class="action-btn-outline">Recreate</button>
+                </div>
+            </div>
+
+            <div class="listing-card featured vacancy">
+                <span class="featured-badge">Featured</span>
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Dopp Rame</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 01</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny bellow & se</p>
+                <div class="contact-info-sm">
+                    <p><strong>Emph Bewice</strong></p>
+                    <p>Alcpson | blsnt</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-apply full-width">Apply Now</button>
+                </div>
+            </div>
+            
+            <div class="listing-card">
+                <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Demo Listing 1</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 02</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star"></i>
+                    <span class="score">(12.4k)</span>
+                </div>
+                <p class="description">Tiamny bellow & uniypta demo</p>
+                <div class="contact-info-sm">
+                    <p><strong>Demo Contact 1</strong></p>
+                    <p>Alcpson | blsnt</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-outline">Visit Website</button>
+                    <button class="action-btn-outline">View Profile</button>
+                </div>
+            </div>
+
+            <div class="listing-card featured vacancy">
+                <span class="featured-badge">Featured</span>
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Demo Listing 2</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 03</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(25.0k)</span>
+                </div>
+                <p class="description">Tiamny jaibons & cizy be demo</p>
+                <div class="contact-info-sm">
+                    <p><strong>Demo Contact 2</strong></p>
+                    <p>Enop-iation Type</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-apply full-width">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="listing-card vacancy">
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Demo Listing 3 (Vacancy)</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 04</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="score">(9.1k)</span>
+                </div>
+                <p class="description">Tiamny bellow & lanysta demo</p>
+                <div class="contact-info-sm">
+                    <p><strong>Demo Contact 3</strong></p>
+                    <p>O.S. S Lovelles</p>
+                </div>
+                <div class="card-actions-stacked">
+                    <button class="action-btn-outline">Second Focus</button>
+                    <button class="action-btn-outline">Recreate</button>
+                </div>
+            </div>
+
+            <div class="listing-card">
+                 <div class="card-top">
+                    <span class="logo-circle-sm">LIGA</span>
+                    <div class="details">
+                        <span class="name">Demo Listing 4</span>
+                        <span class="subtitle">Nuga Kamnid</span>
+                        <span class="company-name">Company Name 05</span>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i><i class="fas fa-star filled"></i>
+                    <span class="score">(18.6k)</span>
+                </div>
+                <p class="description">Tiamny bellow & se demo</p>
+                <div class="contact-info-sm">
+                    <p><strong>Demo Contact 4</strong></p>
+                    <p>Alcpson | blsnt</p>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn-outline full-width">View Listing</button>
+                </div>
+            </div>
+            </div>
+        <div class="view-all-buttons">
+            <button class="view-all-btn">View All Suppliers</button>
+            <button class="view-all-btn-vacancies">View All Vacancies</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">Printcaster.lk</div>
+                <p>Ketalere Riles foital tructions Nasiences Lorem ipus dolar sit amiet, consecteture adipscing elit, sed do eimsmod temper incidunt.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <h4 style="margin-top: 20px;">Email Subscription</h4>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Email Address">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Printcaster.lk. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
